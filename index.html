@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 外部通信・外部リソース読み込みを完全に遮断する厳格なCSP -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<!-- 外部通信・外部リソース読み込みを遮断する厳格なCSP（同一オリジン画像のみ許可） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:;">
 <title>営業所を探す</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23181818'/%3E%3Cpath d='M318 84 A164 164 0 0 0 130 344 L144 306 Q148 294 142 284 A118 118 0 0 1 278 117 Q294 116 318 84 Z' fill='%23ffffff'/%3E%3Cpath d='M392 130 C446 178 456 266 422 346 C400 398 376 436 350 456 C332 470 310 470 292 460 L192 412 C174 403 176 388 196 378 L216 365 C228 358 244 366 264 378 C294 394 322 390 346 360 C382 316 402 256 378 188 Q372 172 378 156 L392 130 Z' fill='%23ffffff'/%3E%3Cpath fill-rule='evenodd' d='M402 50 L226 174 Q208 188 198 210 L126 408 L302 284 Q320 270 330 248 Z M330 144 C304 174 282 194 252 200 C232 205 224 222 228 246 C230 264 214 288 198 314 C224 284 246 264 276 258 C296 253 304 236 300 212 C298 194 314 170 330 144 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/jpeg" href="./favicon.jpg">
+<link rel="apple-touch-icon" href="./favicon.jpg">
 <style>
   /* ==========================================================================
      1. Design Tokens (Light Mode Default / Dark Mode Optional)
@@ -151,6 +152,7 @@
     height: 30px;
     flex-shrink: 0;
     display: block;
+    object-fit: cover;
     border-radius: 7px;
     box-shadow: 0 0 0 1px var(--border-subtle);
   }
@@ -896,12 +898,7 @@
   <!-- トップコンパクトヘッダー（56px） -->
   <header class="app-header">
     <div class="header-brand">
-      <svg class="header-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-        <rect width="512" height="512" rx="112" fill="#181818"/>
-        <path d="M318 84 A164 164 0 0 0 130 344 L144 306 Q148 294 142 284 A118 118 0 0 1 278 117 Q294 116 318 84 Z" fill="#ffffff"/>
-        <path d="M392 130 C446 178 456 266 422 346 C400 398 376 436 350 456 C332 470 310 470 292 460 L192 412 C174 403 176 388 196 378 L216 365 C228 358 244 366 264 378 C294 394 322 390 346 360 C382 316 402 256 378 188 Q372 172 378 156 L392 130 Z" fill="#ffffff"/>
-        <path fill-rule="evenodd" d="M402 50 L226 174 Q208 188 198 210 L126 408 L302 284 Q320 270 330 248 Z M330 144 C304 174 282 194 252 200 C232 205 224 222 228 246 C230 264 214 288 198 314 C224 284 246 264 276 258 C296 253 304 236 300 212 C298 194 314 170 330 144 Z" fill="#ffffff"/>
-      </svg>
+      <img src="./favicon.jpg" alt="営業所を探す" class="header-logo" width="30" height="30">
       <h1 class="header-title">営業所を探す</h1>
       <span class="header-sub">住所と運送会社からGoogleマップで最寄り拠点を検索</span>
     </div>
